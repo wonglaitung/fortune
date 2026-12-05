@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-11-28T15:28:58",
- "n_events": 2258,
+ "generated_at": "2026-12-05T15:11:17",
+ "n_events": 2261,
  "by_type": {
   "POSITIVE_PROFIT_ALERT": 673,
   "RIGHTS_ISSUE": 109,
   "CB_ISSUANCE": 191,
   "PROFIT_WARNING": 727,
-  "PLACEMENT_COMPANY": 216,
+  "PLACEMENT_COMPANY": 217,
   "CB_CONVERSION": 135,
-  "PRIVATISATION": 128,
+  "PRIVATISATION": 130,
   "PLACEMENT_SHAREHOLDER": 28,
   "LOCKUP": 10,
   "SCHEME": 41
@@ -24,10 +24,10 @@
   "2023": 222,
   "2024": 198,
   "2025": 252,
-  "2026": 206
+  "2026": 209
  },
  "by_confidence": {
-  "high": 1976,
+  "high": 1979,
   "review": 282
  },
  "universe": "310"
