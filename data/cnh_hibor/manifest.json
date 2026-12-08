@@ -1,8 +1,8 @@
 {
-  "hibor_rows": 7496,
+  "hibor_rows": 7497,
   "hibor_span": [
     "1996-07-01",
-    "2026-12-07"
+    "2026-12-08"
   ],
   "fx_rows": 6375,
   "fx_span": [
@@ -12,5 +12,5 @@
   "fx_source": "yfinance USDCNY=X (inshore fallback)",
   "source_hibor": "eastmoney datacenter via akshare rate_interbank (market=香港银行同业拆借市场, symbol=Hibor港币)",
   "pit_note": "T-day fixing; feature integration must use T-1; NOT wired into production model",
-  "updated": "2026-12-08 09:05"
+  "updated": "2026-12-09 06:59"
 }
