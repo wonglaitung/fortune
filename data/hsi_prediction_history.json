@@ -6430,9 +6430,10 @@
       "prediction_probability": 0.5958220464604805,
       "confidence_level": "中",
       "entry_price": 24518.87,
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null
+      "outcome": "incorrect",
+      "actual_return": -0.07810107391266397,
+      "actual_direction": "down",
+      "verified": true
     },
     {
       "prediction_id": "2026-11-12_5d",
@@ -6811,9 +6812,10 @@
       "prediction_probability": 0.9616526518136006,
       "confidence_level": "高",
       "entry_price": 22296.36,
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null
+      "outcome": "correct",
+      "actual_return": 0.013794176353225343,
+      "actual_direction": "up",
+      "verified": true
     },
     {
       "prediction_id": "2026-11-24_20d",
@@ -7011,9 +7013,10 @@
       "prediction_probability": 0.8194431950638758,
       "confidence_level": "高",
       "entry_price": 22800.891,
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null
+      "outcome": "incorrect",
+      "actual_return": -0.008638744780850872,
+      "actual_direction": "down",
+      "verified": true
     },
     {
       "prediction_id": "2026-12-01_10d",
@@ -7210,14 +7213,56 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null
+    },
+    {
+      "prediction_id": "2026-12-08_5d",
+      "timestamp": "2026-12-08T15:28:24",
+      "data_date": "2026-12-08",
+      "target_date": "2026-12-15",
+      "horizon": 5,
+      "predicted_direction": "up",
+      "prediction_probability": 0.7887887096373946,
+      "confidence_level": "高",
+      "entry_price": 22577.77,
+      "outcome": null,
+      "actual_return": null,
+      "actual_direction": null
+    },
+    {
+      "prediction_id": "2026-12-08_10d",
+      "timestamp": "2026-12-08T15:28:24",
+      "data_date": "2026-12-08",
+      "target_date": "2026-12-22",
+      "horizon": 10,
+      "predicted_direction": "up",
+      "prediction_probability": 0.8467650789782656,
+      "confidence_level": "高",
+      "entry_price": 22577.77,
+      "outcome": null,
+      "actual_return": null,
+      "actual_direction": null
+    },
+    {
+      "prediction_id": "2026-12-08_20d",
+      "timestamp": "2026-12-08T15:28:25",
+      "data_date": "2026-12-08",
+      "target_date": "2026-12-28",
+      "horizon": 20,
+      "predicted_direction": "up",
+      "prediction_probability": 0.8075357573923331,
+      "confidence_level": "高",
+      "entry_price": 22577.77,
+      "outcome": null,
+      "actual_return": null,
+      "actual_direction": null
     }
   ],
   "metadata": {
     "created_at": "2026-04-28T00:00:00",
-    "last_updated": "2026-12-07T11:08:00",
+    "last_updated": "2026-12-08T15:28:25",
     "version": "1.0",
-    "total_predictions": 483,
+    "total_predictions": 486,
     "description": "恒生指数多周期预测历史记录",
-    "last_verified": "2026-12-07T11:07:51"
+    "last_verified": "2026-12-08T15:28:13"
   }
 }
