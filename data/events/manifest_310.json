@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-05T15:11:17",
- "n_events": 2261,
+ "generated_at": "2026-12-12T22:54:14",
+ "n_events": 2264,
  "by_type": {
   "POSITIVE_PROFIT_ALERT": 673,
-  "RIGHTS_ISSUE": 109,
-  "CB_ISSUANCE": 191,
+  "RIGHTS_ISSUE": 111,
+  "CB_ISSUANCE": 192,
   "PROFIT_WARNING": 727,
   "PLACEMENT_COMPANY": 217,
   "CB_CONVERSION": 135,
@@ -24,11 +24,11 @@
   "2023": 222,
   "2024": 198,
   "2025": 252,
-  "2026": 209
+  "2026": 212
  },
  "by_confidence": {
-  "high": 1979,
-  "review": 282
+  "high": 1980,
+  "review": 284
  },
  "universe": "310"
 }
