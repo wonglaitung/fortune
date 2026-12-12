@@ -1,11 +1,27 @@
 {
-  "updated_at": "2026-12-11T13:05:19+08:00",
-  "rows": 117333,
-  "stocks": 262,
-  "date_min": "2024-12-11",
-  "date_max": "2026-12-10",
+  "updated_at": "2026-12-12T13:00:51+08:00",
+  "rows": 115435,
+  "stocks": 258,
+  "date_min": "2024-12-12",
+  "date_max": "2026-12-11",
   "failed": [
     {
+      "code": "2013.HK",
+      "error": "ChunkedEncodingError: Response ended prematurely"
+    },
+    {
+      "code": "2013.HK",
+      "error": "empty"
+    },
+    {
+      "code": "2628.HK",
+      "error": "ChunkedEncodingError: Response ended prematurely"
+    },
+    {
+      "code": "2628.HK",
+      "error": "empty"
+    },
+    {
       "code": "0493.HK",
       "error": "TypeError: 'NoneType' object is not subscriptable"
     },
@@ -166,6 +182,14 @@
       "error": "empty"
     },
     {
+      "code": "2858.HK",
+      "error": "ChunkedEncodingError: Response ended prematurely"
+    },
+    {
+      "code": "2858.HK",
+      "error": "empty"
+    },
+    {
       "code": "1233.HK",
       "error": "TypeError: 'NoneType' object is not subscriptable"
     },
@@ -195,6 +219,14 @@
     },
     {
       "code": "0305.HK",
+      "error": "empty"
+    },
+    {
+      "code": "3808.HK",
+      "error": "ChunkedEncodingError: Response ended prematurely"
+    },
+    {
+      "code": "3808.HK",
       "error": "empty"
     },
     {
