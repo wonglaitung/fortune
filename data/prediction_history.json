@@ -319254,10 +319254,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.1408,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319274,10 +319274,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0442,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319294,10 +319294,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0643,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319314,10 +319314,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0724,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319334,10 +319334,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0899,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319354,10 +319354,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0101,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319374,10 +319374,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0566,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319394,10 +319394,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0656,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319414,10 +319414,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0335,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319434,10 +319434,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": 0.0154,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319454,10 +319454,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0473,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319474,10 +319474,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0885,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319494,10 +319494,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0641,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319514,10 +319514,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.071,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319534,10 +319534,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0295,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319554,10 +319554,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0581,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319574,10 +319574,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.169,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319594,10 +319594,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0056,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319614,10 +319614,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.1207,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319634,10 +319634,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.001,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319654,10 +319654,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0241,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319674,10 +319674,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0599,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319694,10 +319694,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.1728,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319714,10 +319714,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0258,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319734,10 +319734,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.3104,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319754,10 +319754,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.1354,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319774,10 +319774,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0404,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319794,10 +319794,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.1333,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319814,10 +319814,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.1099,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -319834,10 +319834,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-11-18",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0326,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:58",
       "market": "HK"
     },
     {
@@ -340254,10 +340254,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0888,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340274,10 +340274,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0449,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340294,10 +340294,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0609,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340314,10 +340314,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0467,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340334,10 +340334,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0012,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340354,10 +340354,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0115,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340374,10 +340374,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0009,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340394,10 +340394,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0398,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340414,10 +340414,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0006,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340434,10 +340434,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.0917,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340454,10 +340454,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0602,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340474,10 +340474,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0638,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340494,10 +340494,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.1256,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340514,10 +340514,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0382,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340534,10 +340534,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.1,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340554,10 +340554,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0283,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340574,10 +340574,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.0104,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340594,10 +340594,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0052,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340614,10 +340614,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0775,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340634,10 +340634,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.059,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340654,10 +340654,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.033,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340674,10 +340674,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0192,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340694,10 +340694,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0518,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340714,10 +340714,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.1111,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340734,10 +340734,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.2689,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340754,10 +340754,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0576,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340774,10 +340774,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0547,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340794,10 +340794,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0018,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340814,10 +340814,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0657,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -340834,10 +340834,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-02",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0655,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:39:23",
       "market": "HK"
     },
     {
@@ -348654,10 +348654,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0767,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348674,10 +348674,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0572,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348694,10 +348694,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0735,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348714,10 +348714,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0478,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348734,10 +348734,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.02,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348754,10 +348754,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.015,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348774,10 +348774,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": 0.0,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348794,10 +348794,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0092,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348814,10 +348814,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0032,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348834,10 +348834,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.037,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348854,10 +348854,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0527,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348874,10 +348874,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0766,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348894,10 +348894,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.1227,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348914,10 +348914,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0047,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348934,10 +348934,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.0753,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348954,10 +348954,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.002,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348974,10 +348974,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.0112,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -348994,10 +348994,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": -0.0235,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349014,10 +349014,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0412,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349034,10 +349034,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.008,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349054,10 +349054,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.0155,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349074,10 +349074,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0154,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349094,10 +349094,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": 0.0354,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349114,10 +349114,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": 0.0478,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349134,10 +349134,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.1311,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349154,10 +349154,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0097,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349174,10 +349174,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0425,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349194,10 +349194,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "correct",
+      "actual_return": 0.01,
+      "actual_direction": "up",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349214,10 +349214,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0957,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -349234,10 +349234,10 @@
       "model_type": "lightgbm",
       "data_date": "2026-12-09",
       "target_date": "2026-12-16",
-      "outcome": null,
-      "actual_return": null,
-      "actual_direction": null,
-      "evaluated_at": null,
+      "outcome": "wrong",
+      "actual_return": -0.0439,
+      "actual_direction": "down",
+      "evaluated_at": "2026-12-16T15:38:48",
       "market": "HK"
     },
     {
@@ -359457,7 +359457,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0012.HK_5d",
@@ -359476,7 +359477,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0016.HK_5d",
@@ -359495,7 +359497,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0388.HK_5d",
@@ -359514,7 +359517,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0700.HK_5d",
@@ -359533,7 +359537,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0728.HK_5d",
@@ -359552,7 +359557,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0883.HK_5d",
@@ -359571,7 +359577,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0939.HK_5d",
@@ -359590,7 +359597,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0941.HK_5d",
@@ -359609,7 +359617,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0981.HK_5d",
@@ -359628,7 +359637,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1088.HK_5d",
@@ -359647,7 +359657,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1109.HK_5d",
@@ -359666,7 +359677,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1138.HK_5d",
@@ -359685,7 +359697,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1288.HK_5d",
@@ -359704,7 +359717,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1347.HK_5d",
@@ -359723,7 +359737,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1398.HK_5d",
@@ -359742,7 +359757,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1810.HK_5d",
@@ -359761,7 +359777,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2269.HK_5d",
@@ -359780,7 +359797,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2388.HK_5d",
@@ -359799,7 +359817,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2533.HK_5d",
@@ -359818,7 +359837,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3690.HK_5d",
@@ -359837,7 +359857,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3968.HK_5d",
@@ -359856,7 +359877,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_6682.HK_5d",
@@ -359875,7 +359897,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9660.HK_5d",
@@ -359894,7 +359917,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2513.HK_5d",
@@ -359913,7 +359937,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9888.HK_5d",
@@ -359932,7 +359957,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9988.HK_5d",
@@ -359951,7 +359977,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1211.HK_5d",
@@ -359970,7 +359997,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1299.HK_5d",
@@ -359989,7 +360017,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2318.HK_5d",
@@ -360008,7 +360037,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0005.HK_10d",
@@ -360027,7 +360057,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0012.HK_10d",
@@ -360046,7 +360077,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0016.HK_10d",
@@ -360065,7 +360097,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0388.HK_10d",
@@ -360084,7 +360117,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0700.HK_10d",
@@ -360103,7 +360137,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0728.HK_10d",
@@ -360122,7 +360157,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0883.HK_10d",
@@ -360141,7 +360177,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0939.HK_10d",
@@ -360160,7 +360197,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0941.HK_10d",
@@ -360179,7 +360217,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0981.HK_10d",
@@ -360198,7 +360237,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1088.HK_10d",
@@ -360217,7 +360257,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1109.HK_10d",
@@ -360236,7 +360277,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1138.HK_10d",
@@ -360255,7 +360297,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1288.HK_10d",
@@ -360274,7 +360317,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1347.HK_10d",
@@ -360293,7 +360337,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1398.HK_10d",
@@ -360312,7 +360357,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1810.HK_10d",
@@ -360331,7 +360377,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2269.HK_10d",
@@ -360350,7 +360397,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2388.HK_10d",
@@ -360369,7 +360417,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2533.HK_10d",
@@ -360388,7 +360437,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3690.HK_10d",
@@ -360407,7 +360457,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3968.HK_10d",
@@ -360426,7 +360477,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_6682.HK_10d",
@@ -360445,7 +360497,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9660.HK_10d",
@@ -360464,7 +360517,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2513.HK_10d",
@@ -360483,7 +360537,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9888.HK_10d",
@@ -360502,7 +360557,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9988.HK_10d",
@@ -360521,7 +360577,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1211.HK_10d",
@@ -360540,7 +360597,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1299.HK_10d",
@@ -360559,7 +360617,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2318.HK_10d",
@@ -360578,7 +360637,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0005.HK_20d",
@@ -360597,7 +360657,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0012.HK_20d",
@@ -360616,7 +360677,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0016.HK_20d",
@@ -360635,7 +360697,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0388.HK_20d",
@@ -360654,7 +360717,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0700.HK_20d",
@@ -360673,7 +360737,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0728.HK_20d",
@@ -360692,7 +360757,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0883.HK_20d",
@@ -360711,7 +360777,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0939.HK_20d",
@@ -360730,7 +360797,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0941.HK_20d",
@@ -360749,7 +360817,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_0981.HK_20d",
@@ -360768,7 +360837,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1088.HK_20d",
@@ -360787,7 +360857,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1109.HK_20d",
@@ -360806,7 +360877,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1138.HK_20d",
@@ -360825,7 +360897,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1288.HK_20d",
@@ -360844,7 +360917,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1347.HK_20d",
@@ -360863,7 +360937,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1398.HK_20d",
@@ -360882,7 +360957,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1810.HK_20d",
@@ -360901,7 +360977,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2269.HK_20d",
@@ -360920,7 +360997,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2388.HK_20d",
@@ -360939,7 +361017,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2533.HK_20d",
@@ -360958,7 +361037,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3690.HK_20d",
@@ -360977,7 +361057,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_3968.HK_20d",
@@ -360996,7 +361077,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_6682.HK_20d",
@@ -361015,7 +361097,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9660.HK_20d",
@@ -361034,7 +361117,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2513.HK_20d",
@@ -361053,7 +361137,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9888.HK_20d",
@@ -361072,7 +361157,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_9988.HK_20d",
@@ -361091,7 +361177,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1211.HK_20d",
@@ -361110,7 +361197,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_1299.HK_20d",
@@ -361129,7 +361217,8 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     },
     {
       "prediction_id": "2026-12-16_2318.HK_20d",
@@ -361148,12 +361237,13 @@
       "outcome": null,
       "actual_return": null,
       "actual_direction": null,
-      "evaluated_at": null
+      "evaluated_at": null,
+      "market": "HK"
     }
   ],
   "metadata": {
     "created_at": "2026-03-25T00:00:00",
-    "last_updated": "2026-12-16T12:57:28",
+    "last_updated": "2026-12-16T15:40:31",
     "version": "1.0",
     "total_predictions": 18062
   }
