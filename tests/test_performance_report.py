@@ -5,7 +5,7 @@
 违反 DECISIONS D3 与 lessons 0.2 —— 本测试锁定修复后的报告契约。
 2026-09-27 起报告只分析港股（A 股评估与市场分布节停用）。
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -18,6 +18,10 @@ from ml_services.performance_monitor import (
 # 所有走 `now` 默认值的 CI 调用必须显式传 ANS _MID，否则随真实日期推移，最短窗口
 # 与合成数据失去重叠 ⇒ 测试变成"日期炸弹"（2026-10-15 实测：30 天窗口落到 14 天 → 掉格）。
 _ANCHOR = datetime(2026, 9, 1)
+
+
+def _recent(days):
+    return (datetime.now() - timedelta(days=days)).strftime('%Y-%m-%d')
 
 
 def _pred(**kw):
@@ -40,10 +44,10 @@ def _pred(**kw):
 def _three_horizon_history():
     """两条三周期齐全的记录（111 模式）+ 一条未到期记录。"""
     preds = []
-    for d in ['2026-09-01', '2026-09-05']:
+    for d in [_recent(7), _recent(5)]:
         for h in (5, 10, 20):
             preds.append(_pred(data_date=d, horizon=h, predicted_direction='up'))
-    preds.append(_pred(data_date='2026-09-25', horizon=5, outcome=None))
+    preds.append(_pred(data_date=_recent(1), horizon=5, outcome=None))
     return {'predictions': preds}
 
 
@@ -223,10 +227,10 @@ def test_pattern_ranked_by_avg_return_not_win_rate():
     """模式排名按平均收益（D3 禁绝对胜率排名）：收益高的 111 排第一。"""
     preds = []
     for h in (5, 10, 20):
-        preds.append(_pred(data_date='2026-09-01', horizon=h,
+        preds.append(_pred(data_date=_recent(7), horizon=h,
                            predicted_direction='up', outcome='correct',
                            actual_return=0.03))     # 111 模式，收益高
-        preds.append(_pred(data_date='2026-09-05', horizon=h,
+        preds.append(_pred(data_date=_recent(5), horizon=h,
                            predicted_direction='down', outcome='correct',
                            actual_return=-0.02))    # 000 模式，收益低
     report = generate_monthly_report({'predictions': preds})

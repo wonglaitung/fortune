@@ -24,13 +24,27 @@ TENOR_COL = {"隔夜": "hibor_on", "1周": "hibor_1w", "2周": "hibor_2w",
              "1月": "hibor_1m", "3月": "hibor_3m", "6月": "hibor_6m", "1年": "hibor_1y"}
 
 
+def _rate_interbank(ak, tenor, attempts=3):
+    last = None
+    for i in range(attempts):
+        try:
+            return ak.rate_interbank(market="香港银行同业拆借市场", symbol="Hibor港币", indicator=tenor)
+        except Exception as e:
+            last = e
+            if i < attempts - 1:
+                wait = 2 ** i * 2
+                print(f"  [hibor] {tenor} 第 {i + 1} 次失败 {type(e).__name__}，{wait}s 后重试", flush=True)
+                time.sleep(wait)
+    raise last
+
+
 def fetch_hibor():
     import akshare as ak
     import warnings
     warnings.filterwarnings("ignore")
     cols = {}
     for tenor in TENORS:
-        df = ak.rate_interbank(market="香港银行同业拆借市场", symbol="Hibor港币", indicator=tenor)
+        df = _rate_interbank(ak, tenor)
         if df is None or df.empty:
             raise RuntimeError(f"HIBOR {tenor} empty")
         d = pd.to_datetime(df["报告日"]).dt.normalize()
@@ -81,9 +95,15 @@ def fetch_fx():
 
 
 def main():
+    import socket
     os.makedirs(OUT_DIR, exist_ok=True)
-    hibor = fetch_hibor()
-    fx = fetch_fx()
+    prev_timeout = socket.getdefaulttimeout()
+    socket.setdefaulttimeout(30)
+    try:
+        hibor = fetch_hibor()
+        fx = fetch_fx()
+    finally:
+        socket.setdefaulttimeout(prev_timeout)
     hibor.to_csv(OUT_HIBOR + ".tmp", index=False)
     os.replace(OUT_HIBOR + ".tmp", OUT_HIBOR)
     fx.to_csv(OUT_FX + ".tmp", index=False)
