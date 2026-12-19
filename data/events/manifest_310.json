@@ -1,34 +1,48 @@
 {
- "generated_at": "2026-12-12T22:54:14",
- "n_events": 2264,
+ "generated_at": "2026-12-19T19:19:54",
+ "n_events": 2261,
  "by_type": {
-  "POSITIVE_PROFIT_ALERT": 673,
+  "POSITIVE_PROFIT_ALERT": 672,
   "RIGHTS_ISSUE": 111,
-  "CB_ISSUANCE": 192,
-  "PROFIT_WARNING": 727,
-  "PLACEMENT_COMPANY": 217,
+  "CB_ISSUANCE": 193,
+  "PROFIT_WARNING": 722,
+  "PLACEMENT_COMPANY": 218,
   "CB_CONVERSION": 135,
   "PRIVATISATION": 130,
   "PLACEMENT_SHAREHOLDER": 28,
   "LOCKUP": 10,
-  "SCHEME": 41
+  "SCHEME": 42
  },
  "by_year": {
   "2016": 117,
   "2017": 175,
-  "2018": 154,
-  "2019": 169,
-  "2020": 289,
-  "2021": 244,
+  "2018": 153,
+  "2019": 167,
+  "2020": 288,
+  "2021": 243,
   "2022": 232,
   "2023": 222,
-  "2024": 198,
+  "2024": 197,
   "2025": 252,
-  "2026": 212
+  "2026": 215
  },
  "by_confidence": {
-  "high": 1980,
+  "high": 1977,
   "review": 284
  },
- "universe": "310"
+ "universe": "310",
+ "missing_code_years": 11,
+ "missing_sample": [
+  "00708_2016",
+  "00708_2017",
+  "00708_2018",
+  "00708_2019",
+  "00708_2020",
+  "00708_2021",
+  "00708_2022",
+  "00708_2023",
+  "00708_2024",
+  "00708_2025",
+  "00708_2026"
+ ]
 }
