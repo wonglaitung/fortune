@@ -68,7 +68,11 @@ class TestEmailAssembly(unittest.TestCase):
             captured['text'] = content
             return 'out.md'
 
+        real_exists = os.path.exists
+        pred_name = 'ml_trading_model_lgbm_predictions_20d.csv'
         patches = [
+            patch.object(ca.os.path, 'exists',
+                         side_effect=lambda p: True if str(p).endswith(pred_name) else real_exists(p)),
             patch.object(ca, 'chat_with_llm', return_value=ADVICE),
             patch.object(ca, 'extract_llm_recommendations',
                          return_value={'short_term': 'SHORT', 'medium_term': 'MID'}),

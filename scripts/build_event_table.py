@@ -72,7 +72,11 @@ def main():
     ap.add_argument('--universe', choices=['watchlist', '310'], default='310')
     ap.add_argument('--start-year', type=int, default=2016)
     ap.add_argument('--end-year', type=int, default=2026)
+    ap.add_argument('--max-missing-ratio', type=float, default=0.02,
+                    help='容忍缺失的 code-year 占比（与 fetch 脚本的 2%% 失败率对齐）')
     args = ap.parse_args()
+    if not 0 <= args.max_missing_ratio <= 1:
+        raise SystemExit('--max-missing-ratio 必须在 0–1 之间')
     universe = load_universe(args.universe)
     years = range(args.start_year, args.end_year + 1)
     suffix = '' if args.universe == 'watchlist' else '_310'
@@ -84,9 +88,12 @@ def main():
             if not os.path.exists(f'data/hkex_announcements/{c5}_{y}.json'):
                 missing.append(f'{c5}_{y}')
     expected = len(universe) * len(years)
+    ratio = len(missing) / expected if expected else 0.0
+    sample = ', '.join(missing[:20])
+    if ratio > args.max_missing_ratio:
+        raise SystemExit(f'公告缓存不完整：缺失 {len(missing)}/{expected} 个 code-year（{ratio:.2%} > {args.max_missing_ratio:.1%}）；示例：{sample}')
     if missing:
-        sample = ', '.join(missing[:20])
-        raise SystemExit(f'公告缓存不完整：缺失 {len(missing)}/{expected} 个 code-year；示例：{sample}')
+        print(f'⚠️ 公告缓存缺失 {len(missing)}/{expected} 个 code-year（{ratio:.2%}，容忍 ≤{args.max_missing_ratio:.1%}）；示例：{sample}', flush=True)
 
     os.makedirs(OUT, exist_ok=True)
     rows, seen = [], set()
@@ -125,6 +132,8 @@ def main():
         manifest['by_year'][y] = manifest['by_year'].get(y, 0) + 1
         manifest['by_confidence'][r['confidence']] = manifest['by_confidence'].get(r['confidence'], 0) + 1
     manifest['universe'] = args.universe
+    manifest['missing_code_years'] = len(missing)
+    manifest['missing_sample'] = missing[:20]
     json.dump(manifest, open(f'{OUT}/manifest{suffix}.json', 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(manifest, ensure_ascii=False, indent=1))
 

@@ -23,6 +23,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+PIT_FILE = ROOT / 'data' / 'network_features' / 'network_features_pit.json'
 MODEL_SRC = ROOT / 'ml_services' / 'ml_trading_model.py'
 WF_SRC = ROOT / 'ml_services' / 'walk_forward_validation.py'
 FS_SRC = ROOT / 'ml_services' / 'feature_selection.py'
@@ -368,6 +369,10 @@ def test_community_id_resolution_has_single_implementation():
                 offenders.setdefault(f, []).append(marker)
     assert not offenders, f'以下文件仍自带社区集合解析逻辑副本：{offenders}'
 
+    # PIT 文件为 gitignore 的生成产物（生产脚本默认 --skip-pit），缺失时无法验证并入效果
+    if not PIT_FILE.exists():
+        pytest.skip('PIT 网络特征文件未生成（gitignore；需跑 stock_network_analysis 不带 --skip-pit）')
+
     # 两份来源都要并入（静态 ∪ PIT），漏任一都会让社区集合变窄
     assert resolve_community_ids(include_pit=False) != resolve_community_ids(include_pit=True), \
         'include_pit 无效果 → PIT 社区集合没被并入'
@@ -383,7 +388,9 @@ def test_wf_and_production_share_same_community_set():
     import pickle
     p = ROOT / 'data' / 'ml_trading_model_lgbm_20d.pkl'
     if not p.exists():
-        pytest.skip('catboost_20d.pkl 未生成（gitignore）')
+        pytest.skip('lgbm_20d.pkl 未生成（gitignore）')
+    if not PIT_FILE.exists():
+        pytest.skip('PIT 网络特征文件未生成（gitignore）；pkl 含 PIT 社区，无法与当前解析比较')
     pkl = pickle.load(open(p, 'rb'))
     saved = pkl.get('community_ids')
     assert saved == comm, f'生产 pkl 社区集合 {saved} != 现解析 {comm}（模型已漂移，需重训）'
