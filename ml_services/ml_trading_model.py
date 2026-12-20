@@ -2066,25 +2066,26 @@ class FeatureEngineer:
                 - True: Walk-forward 验证，使用 T-1 数据（避免泄漏）
                 - False: 收市后预测，使用当日数据
         """
-        if stock_df.empty or hsi_df.empty:
+        if stock_df.empty:
             return stock_df
 
         shift_val = 1 if use_shift else 0
 
-        # 检查是否已经存在 HSI_Return_5d 列（由 calculate_relative_strength 创建）
-        if 'HSI_Return_5d' not in stock_df.columns:
-            # 如果不存在，则创建并合并
-            hsi_df = hsi_df.copy()
-            hsi_df['HSI_Return'] = hsi_df['Close'].pct_change()
-            hsi_df['HSI_Return_5d'] = hsi_df['Close'].pct_change(5)
-            _hsi_align = _align_to_index(hsi_df[['HSI_Return', 'HSI_Return_5d']], stock_df.index)
-            for _c in ['HSI_Return', 'HSI_Return_5d']:
-                stock_df[_c] = _hsi_align[_c].values
+        if hsi_df is not None and not hsi_df.empty:
+            # 检查是否已经存在 HSI_Return_5d 列（由 calculate_relative_strength 创建）
+            if 'HSI_Return_5d' not in stock_df.columns:
+                # 如果不存在，则创建并合并
+                hsi_df = hsi_df.copy()
+                hsi_df['HSI_Return'] = hsi_df['Close'].pct_change()
+                hsi_df['HSI_Return_5d'] = hsi_df['Close'].pct_change(5)
+                _hsi_align = _align_to_index(hsi_df[['HSI_Return', 'HSI_Return_5d']], stock_df.index)
+                for _c in ['HSI_Return', 'HSI_Return_5d']:
+                    stock_df[_c] = _hsi_align[_c].values
 
-        # 相对表现（相对于恒生指数）
-        # 防御性检查：若数据不足导致 calculate_technical_features 提前返回，Return_5d 可能不存在
-        if 'Return_5d' in stock_df.columns and 'HSI_Return_5d' in stock_df.columns:
-            stock_df['Relative_Return'] = stock_df['Return_5d'] - stock_df['HSI_Return_5d']
+            # 相对表现（相对于恒生指数）
+            # 防御性检查：若数据不足导致 calculate_technical_features 提前返回，Return_5d 可能不存在
+            if 'Return_5d' in stock_df.columns and 'HSI_Return_5d' in stock_df.columns:
+                stock_df['Relative_Return'] = stock_df['Return_5d'] - stock_df['HSI_Return_5d']
 
         # 如果提供了美股数据，合并美股特征
         if us_market_df is not None and not us_market_df.empty:
@@ -4300,9 +4301,8 @@ class TradingModel(BaseTradingModel):
                     # 创建资金流向特征
                     stock_df = self.feature_engineer.create_smart_money_features(stock_df, use_shift=use_shift)
 
-                    # 创建市场环境特征（包含港股和美股）
-                    if hsi_df is not None:
-                        stock_df = self.feature_engineer.create_market_environment_features(stock_df, hsi_df, us_market_df, use_shift=use_shift)
+                    # 创建市场环境特征（包含港股和美股）；HIBOR/美股特征不依赖 HSI，hsi_df 可为空
+                    stock_df = self.feature_engineer.create_market_environment_features(stock_df, hsi_df, us_market_df, use_shift=use_shift)
 
                     # 添加基本面特征
                     fundamental_features = self.feature_engineer.create_fundamental_features(code)

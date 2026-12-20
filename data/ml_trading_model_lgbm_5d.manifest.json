@@ -4,7 +4,7 @@
   "horizon": 5,
   "label_mode": "rank",
   "n_estimators": 800,
-  "n_features": 567,
+  "n_features": 593,
   "n_models": 3,
   "params": {
     "colsample_bytree": 1.0,
@@ -16,6 +16,6 @@
     "reg_lambda": 2.0,
     "subsample": 1.0
   },
-  "sha256": "7102148c64231d8db96ba7d3643fdd1a1ba5f9a06587204a4e6983392fe974fb",
-  "trained_at": "2026-12-06T10:31:22"
+  "sha256": "9ce51840d0ddceb2b76b661b209b76f5c07db64e8bdbfd08002e2bb9555b0674",
+  "trained_at": "2026-12-20T21:23:41"
 }
