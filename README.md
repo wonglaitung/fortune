@@ -1,5 +1,7 @@
 # <img src="assets/icon.svg" width="40" height="48" alt="金融智能分析" style="vertical-align: middle; margin-right: 10px;"> 金融资产智能分析与诊断系统
 
+> ⭐ **如果这个项目对你有帮助，欢迎在 [GitHub](https://github.com/wonglaitung/fortune) 点个 Star。** 你的一次点击，是对「把研究做得可复核、把负结果也如实公开」最大的支持，也能帮更多人找到它。
+
 **人机混合智能**的金融量化研究与工程框架：整合**大模型分析**与**机器学习预测**，覆盖**港股 / A股**，并提供**验证、诊断、个股分析**三类通用能力。
 
 > ### 一句话
