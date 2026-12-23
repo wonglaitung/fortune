@@ -3,11 +3,13 @@ import json
 import os
 import sys
 
-from scripts.stock_experience import parse_report, _read_jsonl
+from scripts.stock_experience import parse_report, _read_jsonl, build_injection, _market_meta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-SAMPLE = """# 综合分析报告
+SAMPLE = """> 🟢 正常市场：常规操作（上涨比例 70.3%）
+
+# 综合分析报告
 
 ## 综合买卖建议
 
@@ -37,7 +39,27 @@ def test_parse_report(tmp_path):
     assert by['2318.HK']['action'] == '买入'
     assert by['2318.HK']['position_pct'] == 6.0
     assert '排序分数0.7036' in by['2318.HK']['reason']
+    assert by['2318.HK']['ml_score_20d'] == 0.7036
+    assert by['2318.HK']['market_layer'] == 'normal'
+    assert abs(by['2318.HK']['up_ratio'] - 0.703) < 1e-9
     assert by['0005.HK']['action'] == '观望'
+
+
+def test_market_meta_bear():
+    layer, up = _market_meta('> 🟠 熊市：收紧止损（上涨比例 23.9%）')
+    assert layer == 'bear' and abs(up - 0.239) < 1e-9
+
+
+def test_build_injection_has_caveat():
+    path = os.path.join(ROOT, 'data', 'experience', 'ledger.jsonl')
+    if not os.path.exists(path):
+        return
+    rows = _read_jsonl(path)
+    code = rows[0]['code']
+    txt = build_injection(code)
+    assert code in txt
+    assert '不作为买卖依据' in txt
+    assert '未做 Fold 聚类' in txt
 
 
 def test_parse_ignores_other_sections(tmp_path):

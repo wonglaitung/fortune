@@ -89,9 +89,20 @@ def _hsi_series(period_days=400):
     return s[~s.index.duplicated(keep='last')].sort_index()
 
 
+def _market_meta(text):
+    """从顶部横幅抽市场状态与上涨比例（PIT 上下文维度）。"""
+    m = re.search(r'^>\s*[🔴🟠🟡🟢]\s*(极端熊市|熊市|弱震荡|正常市场)[^\n]*?上涨比例\s*([0-9.]+)%',
+                  text, flags=re.MULTILINE)
+    if not m:
+        return None, None
+    layer = {'极端熊市': 'extreme_bear', '熊市': 'bear', '弱震荡': 'weak', '正常市场': 'normal'}[m.group(1)]
+    return layer, float(m.group(2)) / 100
+
+
 def parse_report(path, date_str):
     """从综合买卖建议节解析逐股决策。只解析事实/证据，不改写 LLM 判断。"""
     text = open(path, encoding='utf-8').read()
+    layer, up_ratio = _market_meta(text)
     start = text.find('## 综合买卖建议')
     if start < 0:
         return []
@@ -102,6 +113,12 @@ def parse_report(path, date_str):
 
     def flush():
         if cur and cur.get('code'):
+            if cur.get('ml_score_20d') is None:
+                ms = re.search(r'排序分数\s*([0-9.]+)', cur['reason'])
+                if ms:
+                    cur['ml_score_20d'] = float(ms.group(1))
+            cur['market_layer'] = layer
+            cur['up_ratio'] = up_ratio
             out.append(cur)
 
     for line in lines:
@@ -310,6 +327,51 @@ def report(args):
     return 0
 
 
+def build_injection(code, as_of=None, max_recent=3):
+    """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。"""
+    import numpy as np
+    ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
+              and (as_of is None or r['as_of'] < as_of)]
+    if not ledger:
+        return ''
+    out_map = {(r['as_of'], r['code']): r for r in _read_jsonl(OUTCOMES)}
+    ledger.sort(key=lambda r: r['as_of'])
+    lines = [f'【{code} {ledger[-1]["name"]} 历史判断与事后对账（仅事实反馈，不作为买卖依据）】']
+    recent = [r for r in ledger if (r['as_of'], code) in out_map][-max_recent:]
+    if recent:
+        lines.append('- 最近已兑现判断：')
+        for r in recent:
+            o = out_map[(r['as_of'], code)]['outcomes'].get('t5', {})
+            ex = o.get('excess')
+            ex_s = f'{ex:+.1f}%' if ex is not None else '—'
+            lines.append(f'  * {r["as_of"]} [{r["market_layer"] or "?"}] {r["bucket"]}'
+                         f'（{r["action"]}，ML分数{r["ml_score_20d"] if r["ml_score_20d"] is not None else "—"}）'
+                         f'→ T+5 相对恒指 {ex_s}；理由摘要：{r["reason"][:70]}')
+    else:
+        lines.append('- 暂无已兑现的 T+5 对账结果。')
+    groups = {}
+    for r in ledger:
+        key = (r['action'], r['market_layer'] or '?')
+        groups.setdefault(key, []).append(r)
+    if len(ledger) >= 3:
+        lines.append('- 同类历史统计（描述性，样本小、窗口重叠、未做 Fold 聚类）：')
+        for (action, layer), rs in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
+            v = [out_map[(r['as_of'], code)]['outcomes']['t5']['excess'] for r in rs
+                 if (r['as_of'], code) in out_map and
+                 out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess') is not None]
+            if v:
+                lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {np.mean(v):+.1f}%'
+                             f'，超额>0 占比 {(np.array(v)>0).mean()*100:.0f}%')
+    lines.append('> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。')
+    return '\n'.join(lines) + '\n'
+
+
+def inject(args):
+    txt = build_injection(args.code, args.as_of)
+    print(txt, end='')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -317,8 +379,11 @@ def main():
     p.add_argument('--dates', nargs='*', default=[])
     sub.add_parser('reconcile')
     sub.add_parser('report')
+    pi = sub.add_parser('inject'); pi.add_argument('--code', required=True)
+    pi.add_argument('--as-of', default=None)
     args = ap.parse_args()
-    return {'extract': extract, 'reconcile': reconcile, 'report': report}[args.cmd](args)
+    return {'extract': extract, 'reconcile': reconcile, 'report': report,
+            'inject': inject}[args.cmd](args)
 
 
 if __name__ == '__main__':

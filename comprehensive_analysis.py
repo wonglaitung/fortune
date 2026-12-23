@@ -4014,6 +4014,16 @@ def build_stock_data_for_llm(stock_code: str, three_horizon_results: dict,
             lines.append("# 股息信息")
             lines.append(f"股息信息: {dividend_info}")
 
+    # 逐股历史经验（PIT 决策 + 事后对账的事实反馈；失败不阻断主流程）
+    try:
+        from scripts.stock_experience import build_injection
+        exp = build_injection(stock_code)
+        if exp:
+            lines.append("")
+            lines.append(exp.rstrip())
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠️ 逐股经验注入失败（跳过）: {e}")
+
     return "\n".join(lines)
 
 
