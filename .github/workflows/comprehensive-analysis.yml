@@ -57,6 +57,13 @@ jobs:
         run: |
           bash scripts/run_comprehensive_analysis.sh "${{ inputs.stock_codes || '2318.HK,0728.HK,1288.HK,3968.HK' }}"
 
+      - name: Update stock experience (flywheel)
+        continue-on-error: true
+        run: |
+          python3 scripts/stock_experience.py extract --all
+          python3 scripts/stock_experience.py reconcile
+          python3 scripts/stock_experience.py report
+
       - name: Data freshness
         if: always()
         run: python3 scripts/data_freshness.py --skip-local --out output/_logs/data_freshness.md || true
@@ -107,6 +114,8 @@ jobs:
           git add output/_logs/data_freshness.md 2>/dev/null || true
           # SFC 卖空周报增量刷新结果写回仓库，使刷新每周递推（D20 生产纳入配套）
           git add data/sfc_short/ 2>/dev/null || true
+          # 逐股经验飞轮：PIT 决策账 + 事后对账 + 每股档案/看板
+          git add data/experience/ output/experience/ 2>/dev/null || true
           # 检查是否有更改需要提交
           if ! git diff --staged --quiet; then
             git commit -m "Update prediction history and daily report [skip ci]"
