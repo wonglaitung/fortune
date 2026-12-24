@@ -13,7 +13,7 @@
 
 | 部分 | 章节 |
 |---|---|
-| **一 · 能力与数据** | [1 能力总览](#1-能力总览) · [2 五大能力](#2-五大能力) · [3 数据清单](#3-数据清单24-类) |
+| **一 · 能力与数据** | [1 能力总览](#1-能力总览) · [2 五大能力](#2-五大能力) · [3 数据清单](#3-数据清单25-类) |
 | **二 · 使用与系统** | [4 快速开始](#4-快速开始) · [5 系统构成](#5-系统构成) · [6 技术架构](#6-技术架构) · [7 命令参考](#7-命令参考) · [8 配置](#8-配置与环境变量) |
 | **三 · 方法与运行** | [9 通用机制](#9-通用机制验证--口径--成本) · [10 自动化调度](#10-自动化调度) |
 | **四 · 边界与参考** | [11 适用边界](#11-适用边界) · [12 文档索引](#12-文档索引) · [13 依赖与许可](#13-依赖--许可--联系) |
@@ -49,7 +49,13 @@
 **关键口径**
 - 训练池 310 只、预测池 30 只；LightGBM + rank 标签；
 - 5d/20d 默认 3-seed bagging，10d 单 seed；模型月度重训、日常只加载；
-- 市场情绪按训练池广度分层（批量行情，约 7 个请求）。
+- 市场情绪按训练池广度分层（批量行情，约 7 个请求）；
+- 每日邮件「一页速览」含 **近期关键宏观事件**（Nasdaq 日历→HKT，家族归并+重要性排序，失败占位不阻断）。
+
+**逐股经验飞轮**（把 LLM 临场判断沉淀为可复算经验）
+- 流程：每日综合报告 → 解析 PIT 决策账 `data/experience/ledger.jsonl`（维度 `as_of × code`，含档位/操作/理由/ML 分数/市场状态/qfq 价）→ T+5/20/60 用真实 qfq 含息价（减 2800.HK 基准）回填 `outcomes.jsonl` → 每股档案 `output/experience/stocks/{code}.md` + 看板 → `inject` 把历史对账**事实反馈**反注入下一次个股分析上下文。
+- 确定性代码裁决 as-of/复权/证据/字段完备，未过 gate 进 `rejected.jsonl` 审计隔离。
+- **只描述、不晋升、不改阈值或仓位**；样本小、窗口重叠、未做 Fold 聚类，不构成买卖建议。每日/周度综合分析工作流自动执行三步。
 
 **适用边界**：研究 / 展示 / 风控；信号经 PIT Walk-forward 与三道闸验证，不承诺收益。
 
@@ -154,9 +160,9 @@ python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 
 ---
 
-## 3. 数据清单（24 类）
+## 3. 数据清单（25 类）
 
-本项目共维护 **24 类数据**：21 类原始/采集数据，3 类派生数据。
+本项目共维护 **25 类数据**：21 类原始/采集数据，4 类派生数据。
 
 | # | 数据类型 | 内容 | 规模 | 频率 / 来源 |
 |---:|---|---|---|---|
@@ -184,6 +190,7 @@ python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 | 22 | 主题/概念图 | 主题—个股关系图 | 36 KB | 派生 / 公告与行情 |
 | 23 | 网络/社区特征 | 相关性网络、社区、中心度 | 80 MB | 派生 / 行情 |
 | 24 | 模型/预测输出 | 模型 pkl、预测历史、日报、验证产物 | 5/10/20d 模型 + 每日预测/报告 | 派生 / 本项目 |
+| 25 | 逐股经验账本 | PIT 决策、T+N 真实价格对账、每股档案 | `data/experience/*.jsonl` + `output/experience/` | 派生 / 综合报告 + 腾讯 qfq |
 
 ---
 
@@ -355,6 +362,15 @@ python3 scripts/stock_fundamentals.py --codes 0700.HK,0939.HK --ccy CNY
 python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 python3 scripts/dca_eval.py --code 0700.HK --start 2016-10-17 --end 2026-10-16   # 定投 vs 一次性（IRR）
 python3 scripts/dca_eval.py --code 0005.HK --start 2016-10-17 --end 2026-10-16 --total-return   # 总回报（股息再投资）
+python3 scripts/latest_financials.py --codes 0700.HK,9988.HK   # 最新报告期 + 拆单季（时效闸 G0）
+python3 scripts/refresh_if_stale.py --codes 0700.HK,9988.HK   # 过期才刷新（财务>7天/价格>5天）
+
+# 逐股经验飞轮（沉淀 → 对账 → 档案 → 注入）
+python3 scripts/event_radar.py --brief --days 5   # 近期关键宏观事件（邮件一页速览）
+python3 scripts/stock_experience.py extract --all
+python3 scripts/stock_experience.py reconcile
+python3 scripts/stock_experience.py report
+python3 scripts/stock_experience.py inject --code 2318.HK
 
 # 共用
 python3 ml_services/performance_monitor.py --mode all --no-email
@@ -440,6 +456,7 @@ rm -rf data/a_stock_cache/*.pkl
 | 每月 1 日 18:00 HKT | `monthly-retrain.yml` | 港股 5/10/20d 重训 + 提交模型 | 🇭🇰 |
 | 每交易日 20:00 HKT | `ccass-archive.yml` | CCASS 日归档（私有数据仓） | 🇭🇰 |
 
+> 每日/周度综合分析工作流在生成报告后自动执行逐股经验飞轮三步（`extract` → `reconcile` → `report`）并回写 `data/experience/`、`output/experience/`。
 > 严格护栏（`monthly_guardrail.py`）需本地 `prediction_analysis.csv`，见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ---
@@ -468,6 +485,7 @@ rm -rf data/a_stock_cache/*.pkl
 | **成本** | 往返 0.5%（单边 0.25%）；分层模型见 `--cost-mode model` |
 | **状态持续时间** | HMM `Regime_Duration` 不可预测（AUC ≈ 0.48），只作描述 |
 | **时点口径** | 全链路 `mode='production'`（T 收盘，T+1 成交） |
+| **逐股经验** | 仅事实反馈与描述性对账，样本小/窗口重叠/未做 Fold 聚类；不晋升、不改阈值或仓位 |
 | **深度学习** | LSTM / Transformer F1≈0，不推荐 |
 | **A股特殊** | 涨跌停 10%/20%；代码 `zfill(6)`；核心股权重 3.0 |
 | **特征缓存** | 改特征后不清缓存会静默复用旧值 |

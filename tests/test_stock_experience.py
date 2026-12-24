@@ -3,7 +3,7 @@ import json
 import os
 import sys
 
-from scripts.stock_experience import parse_report, _read_jsonl, build_injection, _market_meta
+from scripts.stock_experience import parse_report, _read_jsonl, build_injection, _market_meta, build_injection as _inj
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -60,6 +60,17 @@ def test_build_injection_has_caveat():
     assert code in txt
     assert '不作为买卖依据' in txt
     assert '未做 Fold 聚类' in txt
+
+
+def test_injection_budget_hard_cap():
+    path = os.path.join(ROOT, 'data', 'experience', 'ledger.jsonl')
+    if not os.path.exists(path):
+        return
+    code = _read_jsonl(path)[0]['code']
+    for cap in (300, 600, 1200):
+        txt = _inj(code, max_recent=50, max_chars=cap)
+        assert len(txt) <= cap, (cap, len(txt))
+        assert '不作为买卖依据' in txt and '不得据此自动改变判断或仓位' in txt
 
 
 def test_parse_ignores_other_sections(tmp_path):

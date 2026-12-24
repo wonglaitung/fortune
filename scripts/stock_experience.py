@@ -327,8 +327,11 @@ def report(args):
     return 0
 
 
-def build_injection(code, as_of=None, max_recent=3):
-    """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。"""
+def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
+    """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。
+
+    上下文预算硬顶 max_chars：按行裁剪正文，标题与免责声明永不丢弃。
+    """
     import numpy as np
     ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
               and (as_of is None or r['as_of'] < as_of)]
@@ -362,8 +365,19 @@ def build_injection(code, as_of=None, max_recent=3):
             if v:
                 lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {np.mean(v):+.1f}%'
                              f'，超额>0 占比 {(np.array(v)>0).mean()*100:.0f}%')
-    lines.append('> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。')
-    return '\n'.join(lines) + '\n'
+    disclaimer = '> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。'
+    header, body = lines[0], lines[1:]
+    budget = max_chars - len(header) - len(disclaimer) - 2
+    kept = []
+    used = 0
+    for ln in body:
+        if used + len(ln) + 1 > budget:
+            break
+        kept.append(ln)
+        used += len(ln) + 1
+    if used < budget and len(kept) < len(body):
+        kept.append('  * …（其余历史从略，控制注入长度）')
+    return '\n'.join([header] + kept + [disclaimer]) + '\n'
 
 
 def inject(args):
