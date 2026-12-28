@@ -3324,6 +3324,9 @@ def save_comprehensive_report_md(content, date_str):
 
         # 生成文件路径
         md_filepath = os.path.join(output_dir, f'{date_str}.md')
+        if os.path.exists(md_filepath):
+            print(f"⚠️ 报告日期 {date_str} 已存在，本次覆盖旧文件"
+                  f"（非交易日沿用上一交易日日期，或同日重跑）")
 
         # 添加元数据头部
         md_content = f"""# 综合分析报告

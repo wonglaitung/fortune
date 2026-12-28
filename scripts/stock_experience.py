@@ -161,7 +161,7 @@ def extract(args):
     ledger = _read_jsonl(LEDGER)
     rejected = _read_jsonl(REJECTED)
     seen = {(r['as_of'], r['code']) for r in ledger}
-    added = 0
+    added, skipped_dup = 0, 0
     for p in paths:
         date_str = os.path.basename(p)[:-3]
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', date_str):
@@ -169,6 +169,7 @@ def extract(args):
         for rec in parse_report(p, date_str):
             key = (rec['as_of'], rec['code'])
             if key in seen:
+                skipped_dup += 1
                 continue
             seen.add(key)
             # 确定性 gate：代码在池内、理由非空、as-of 收盘价可得
@@ -189,7 +190,11 @@ def extract(args):
     ledger.sort(key=lambda r: (r['as_of'], r['code']))
     _write_jsonl(LEDGER, ledger)
     _write_jsonl(REJECTED, rejected)
-    print(f'✅ 决策记录 +{added}；ledger={len(ledger)}，rejected={len(rejected)}')
+    latest = max((r['as_of'] for r in ledger), default='—')
+    print(f'✅ 决策记录 +{added}（重复跳过 {skipped_dup}）；ledger={len(ledger)}，'
+          f'rejected={len(rejected)}，最新决策日={latest}')
+    if added == 0:
+        print('   ℹ️ 无新增决策：可能非交易日（报告沿用上一交易日日期）或当日已沉淀。')
     return 0
 
 
