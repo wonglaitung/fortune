@@ -347,55 +347,41 @@ def _verdict(action, ex):
 
 
 def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_caliber=True):
-    """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。
+    """用最直白的方式告知大模型该股的历史判断事后结果（只陈述对错，不作预测信号）。
 
+    每行仅「日期 + 当时操作 + 判对/判错 + 相对恒指幅度」+ 一行累计对错。
     上下文预算硬顶 max_chars：按行裁剪正文，标题/口径/免责声明永不丢弃。
     include_caliber=False 时省略口径行（供批量 prompt 在顶部统一给一次）。
     """
-    import numpy as np
     ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
               and (as_of is None or r['as_of'] < as_of)]
     if not ledger:
         return ''
     out_map = {(r['as_of'], r['code']): r for r in _read_jsonl(OUTCOMES)}
     ledger.sort(key=lambda r: r['as_of'])
-    header = f'【{code} {ledger[-1]["name"]} 历史判断与事后对账（仅事实反馈，不作为买卖依据）】'
+    header = f'【{code} {ledger[-1]["name"]}｜历史判断事后结果（仅事实，不作为买卖依据）】'
     caliber = CALIBER_LINE if include_caliber else ''
+
+    settled = [r for r in ledger if (r['as_of'], code) in out_map]
     lines = []
-    recent = [r for r in ledger if (r['as_of'], code) in out_map][-max_recent:]
-    if recent:
-        lines.append('- 最近已兑现判断：')
-        for r in recent:
-            o = out_map[(r['as_of'], code)]['outcomes'].get('t5', {})
-            ex = o.get('excess')
+    if settled:
+        for r in settled[-max_recent:]:
+            ex = out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess')
             if ex is None:
                 res_s = '未对账'
             else:
                 rel = '跑赢' if ex >= 0 else '跑输'
                 res_s = f'{_verdict(r["action"], ex)}（T+5 {rel}恒指 {abs(ex):.1f}%）'
-            lines.append(f'  * {r["as_of"]} [{r["market_layer"] or "?"}] {r["bucket"]}'
-                         f'（{r["action"]}，ML分数{r["ml_score_20d"] if r["ml_score_20d"] is not None else "—"}）'
-                         f'→ {res_s}；理由摘要：{r["reason"][:70]}')
+            lines.append(f'  * {r["as_of"]} {r["action"]} → {res_s}')
+        from collections import Counter
+        verdicts = Counter(_verdict(r['action'], out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess'))
+                           for r in settled)
+        lines.append(f'  * 累计已兑现 {len(settled)} 次：{verdicts["事后判对"]} 判对 / '
+                     f'{verdicts["事后判错"]} 判错 / {verdicts["观望无方向"]} 观望'
+                     f'（样本小、窗口重叠，仅供参考）')
     else:
-        lines.append('- 暂无已兑现的 T+5 对账结果。')
-    groups = {}
-    for r in ledger:
-        key = (r['action'], r['market_layer'] or '?')
-        groups.setdefault(key, []).append(r)
-    if len(ledger) >= 3:
-        lines.append('- 同类历史统计（描述性，样本小、窗口重叠、未做 Fold 聚类）：')
-        for (action, layer), rs in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
-            v = np.array([out_map[(r['as_of'], code)]['outcomes']['t5']['excess'] for r in rs
-                          if (r['as_of'], code) in out_map and
-                          out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess') is not None],
-                         dtype=float)
-            if len(v):
-                hit = (v > 0).mean() * 100 if action == '买入' else (
-                    (v < 0).mean() * 100 if action == '卖出' else (v > 0).mean() * 100)
-                hit_name = '判对占比' if action in ('买入', '卖出') else '跑赢占比'
-                avg_rel = '跑赢' if v.mean() >= 0 else '跑输'
-                lines.append(f'  * {action} / {layer}：n={len(v)}，{hit_name} {hit:.0f}%'
-                             f'，T+5 平均{avg_rel}恒指 {abs(v.mean()):.1f}%')
+        lines.append('  * 暂无已兑现判断。')
+
     disclaimer = '> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。'
     prefix = [header] + ([caliber] if caliber else [])
     protected = '\n'.join(prefix + [disclaimer])
@@ -407,9 +393,6 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_cali
             break
         kept.append(ln)
         used += len(ln) + 1
-    omit_note = '  * …（其余历史从略，控制注入长度）'
-    if len(kept) < len(lines) and used + len(omit_note) + 1 <= budget:
-        kept.append(omit_note)
     return '\n'.join(prefix + kept + [disclaimer]) + '\n'
 
 

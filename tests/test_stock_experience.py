@@ -59,7 +59,7 @@ def test_build_injection_has_caveat():
     txt = build_injection(code)
     assert code in txt
     assert '不作为买卖依据' in txt
-    assert '未做 Fold 聚类' in txt
+    assert '样本小、窗口重叠' in txt
 
 
 def test_injection_budget_hard_cap():
