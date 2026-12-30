@@ -96,7 +96,7 @@ python3 a_stock_walk_forward.py --horizon 20
 - 预注册判据 → ⓪ 同一性 → 数据卫生 → 口径 → A/B/C 三闸 → 稳健性 → MDE → 记录。
 
 **关键口径**
-- A 闸：泄漏检查（`presentation_gate.py`，非零退出即阻断）；
+- A 闸：泄漏检查（[scripts/presentation_gate.py](scripts/presentation_gate.py)，非零退出即阻断）；
 - B 闸：PBO 对零假设带 + DSR ≥ 0.95；
 - C 闸：超额净 IR 的 95%CI 下界 > 0；
 - 结论必须带**适用范围**与 **MDE**（「不显著」≠「没有」）。
@@ -149,7 +149,7 @@ python3 scripts/hkex_event_study.py --horizon 20
 
 **入口**
 - 技能：[.opencode/skills/equity-analysis/SKILL.md](.opencode/skills/equity-analysis/SKILL.md)
-- 脚本：`scripts/stock_fundamentals.py`
+- 脚本：[scripts/stock_fundamentals.py](scripts/stock_fundamentals.py)
 
 ```bash
 python3 scripts/stock_fundamentals.py --codes 0700.HK,0939.HK --ccy CNY
@@ -169,10 +169,10 @@ python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 ```
 
 **关键口径**
-- 决策账 `data/experience/ledger.jsonl`：主键 `(as_of, code)`，含 `bucket`/`action`/`reason`/`ml_score_20d`/`market_layer`/`up_ratio`/`entry_price`(qfq)/`gate`；未过 gate 进 `rejected.jsonl` 审计隔离。
-- 对账 `data/experience/outcomes.jsonl`：T+5/20/60 用腾讯 qfq 含息价，减 **2800.HK 含息代理恒指**；「超额 = 个股 − 基准」，买入正超额=事后判对、卖出负超额=事后判对。
-- 反注入：`build_injection()` 按 `code` 取最近已兑现判断 + 按 `(action, market_layer)` 聚合统计，注入 `hsi_email.py` 选股清单 prompt（口径行只给一次，上下文预算硬顶 `max_chars=1200`）；不进个股卡、不改主判断逻辑。
-- 产物：`output/experience/stocks/{code}.md`（30 只）+ `output/experience/DASHBOARD.md`；每日/周度综合分析工作流自动跑 `extract → reconcile → report` 并提交 GitHub。
+- 决策账 [data/experience/ledger.jsonl](data/experience/ledger.jsonl)：主键 `(as_of, code)`，含 `bucket`/`action`/`reason`/`ml_score_20d`/`market_layer`/`up_ratio`/`entry_price`(qfq)/`gate`；未过 gate 进 [data/experience/rejected.jsonl](data/experience/rejected.jsonl) 审计隔离。
+- 对账 [data/experience/outcomes.jsonl](data/experience/outcomes.jsonl)：T+5/20/60 用腾讯 qfq 含息价，减 **2800.HK 含息代理恒指**；「超额 = 个股 − 基准」，买入正超额=事后判对、卖出负超额=事后判对。
+- 反注入：`build_injection()` 按 `code` 取最近已兑现判断 + 按 `(action, market_layer)` 聚合统计，注入 [hsi_email.py](hsi_email.py) 选股清单 prompt（口径行只给一次，上下文预算硬顶 `max_chars=1200`）；不进个股卡、不改主判断逻辑。
+- 产物：[output/experience/stocks/](output/experience/stocks/)（30 只每股档案）+ [output/experience/DASHBOARD.md](output/experience/DASHBOARD.md)；每日/周度综合分析工作流自动跑 `extract → reconcile → report` 并提交 GitHub。
 
 **适用边界**：**只描述「当时为什么判 + 后来对不对」，不晋升、不改阈值或仓位**；样本小、窗口重叠、未做 Fold 聚类，不构成买卖建议。与 ①②③④⑤ 共用数据口径，是工程/可复核能力，不是已验证的 alpha 层（见 §11）。
 
@@ -216,7 +216,7 @@ python3 scripts/stock_experience.py inject --code 2318.HK
 | 22 | 主题/概念图 | 主题—个股关系图 | 36 KB | 派生 / 公告与行情 |
 | 23 | 网络/社区特征 | 相关性网络、社区、中心度 | 80 MB | 派生 / 行情 |
 | 24 | 模型/预测输出 | 模型 pkl、预测历史、日报、验证产物 | 5/10/20d 模型 + 每日预测/报告 | 派生 / 本项目 |
-| 25 | 逐股经验账本 | PIT 决策、T+N 真实价格对账、每股档案 | `data/experience/*.jsonl` + `output/experience/` | 派生 / 综合报告 + 腾讯 qfq |
+| 25 | 逐股经验账本 | PIT 决策、T+N 真实价格对账、每股档案 | [data/experience/](data/experience/) + [output/experience/](output/experience/) | 派生 / 综合报告 + 腾讯 qfq |
 
 ---
 
@@ -302,14 +302,14 @@ python3 scripts/stock_experience.py report
 ```
 
 - 训练池是生产依赖，已入库；缺失时 `config` 直接报错。
-- **模型月级更新**：日常只加载 pkl；`scripts/monthly_retrain.sh` 每月 1 日重训（D82）。
+- **模型月级更新**：日常只加载 pkl；[scripts/monthly_retrain.sh](scripts/monthly_retrain.sh) 每月 1 日重训（D82）。
 
 ### 5.3 缓存
 
 | 市场 | 缓存 | 位置 | 有效期 |
 |---|---|---|---|
-| 🇭🇰 | 原始数据 / 特征 | `data/stock_cache/` `data/feature_cache/` | 7 天 |
-| 🇨🇳 | 原始数据 / 特征 | `data/a_stock_cache/` `data/a_stock_feature_cache/` | 7 天 |
+| 🇭🇰 | 原始数据 / 特征 | [data/stock_cache/](data/stock_cache/) [data/feature_cache/](data/feature_cache/) | 7 天 |
+| 🇨🇳 | 原始数据 / 特征 | [data/a_stock_cache/](data/a_stock_cache/) `data/a_stock_feature_cache/` | 7 天 |
 
 > 改特征后必须清缓存，否则旧特征静默复用（命令见 [7](#7-命令参考)）。
 
@@ -348,9 +348,9 @@ flowchart TD
 |---|---|---|
 | 数据获取 | yfinance + 腾讯财经 | AKShare + 腾讯财经 |
 | 市场资金 | 南向资金 | 北向资金 |
-| 核心模型 | `ml_services/ml_trading_model.py` | `a_stock_ml_model.py` |
-| 综合分析 | `comprehensive_analysis.py` | `a_stock_comprehensive_analysis.py` |
-| 大模型建议 | `comprehensive_analysis.py` 集成 | `a_stock_email.py` |
+| 核心模型 | [ml_services/ml_trading_model.py](ml_services/ml_trading_model.py) | [a_stock_ml_model.py](a_stock_ml_model.py) |
+| 综合分析 | [comprehensive_analysis.py](comprehensive_analysis.py) | [a_stock_comprehensive_analysis.py](a_stock_comprehensive_analysis.py) |
+| 大模型建议 | [comprehensive_analysis.py](comprehensive_analysis.py) 集成 | [a_stock_email.py](a_stock_email.py) |
 
 ---
 
@@ -451,7 +451,7 @@ rm -rf data/a_stock_cache/*.pkl
 
 | 闸 | 卡什么 | 工具 |
 |---|---|---|
-| **A 泄漏** | 准确率异常、概率饱和、符号退化 | `scripts/presentation_gate.py`（H1–H6，非零退出即阻断） |
+| **A 泄漏** | 准确率异常、概率饱和、符号退化 | [scripts/presentation_gate.py](scripts/presentation_gate.py)（H1–H6，非零退出即阻断） |
 | **B 过拟合** | 参数一挑就漂亮 | PBO 对零假设带 + DSR ≥ 0.95 |
 | **C 净超额** | 毛正净负 | 超额净 IR 的 95%CI 下界 > 0 |
 
@@ -477,18 +477,18 @@ rm -rf data/a_stock_cache/*.pkl
 
 | 时间 | 工作流 | 功能 | 市场 |
 |---|---|---|---|
-| 06:00（工作日） | `hsi-prediction.yml` | 恒生指数预测 | 🇭🇰 |
-| 06:00（工作日） | `batch-stock-news-fetcher.yml` | 批量个股新闻 | 🇭🇰 |
-| 每小时 | `hourly-crypto-monitor.yml` / `hourly-gold-monitor.yml` | 加密 / 黄金监控 | 🌐 |
-| 16:30 HKT（工作日） | `comprehensive-analysis.yml` | 港股综合分析（只加载模型） | 🇭🇰 |
-| 00:00 HKT（工作日） | `performance-monitor.yml` | 性能报告 | 🇭🇰 |
-| 周日 09:00 HKT | `weekly-comprehensive-analysis.yml` | 港股周度分析 | 🇭🇰 |
-| 周日 11:00 CST | `weekly-a-stock-comprehensive-analysis.yml` | A股周度分析 | 🇨🇳 |
-| 每月 1 日 18:00 HKT | `monthly-retrain.yml` | 港股 5/10/20d 重训 + 提交模型 | 🇭🇰 |
-| 每交易日 20:00 HKT | `ccass-archive.yml` | CCASS 日归档（私有数据仓） | 🇭🇰 |
+| 06:00（工作日） | [hsi-prediction.yml](.github/workflows/hsi-prediction.yml) | 恒生指数预测 | 🇭🇰 |
+| 06:00（工作日） | [batch-stock-news-fetcher.yml](.github/workflows/batch-stock-news-fetcher.yml) | 批量个股新闻 | 🇭🇰 |
+| 每小时 | [hourly-crypto-monitor.yml](.github/workflows/hourly-crypto-monitor.yml) / [hourly-gold-monitor.yml](.github/workflows/hourly-gold-monitor.yml) | 加密 / 黄金监控 | 🌐 |
+| 16:30 HKT（工作日） | [comprehensive-analysis.yml](.github/workflows/comprehensive-analysis.yml) | 港股综合分析（只加载模型） | 🇭🇰 |
+| 00:00 HKT（工作日） | [performance-monitor.yml](.github/workflows/performance-monitor.yml) | 性能报告 | 🇭🇰 |
+| 周日 09:00 HKT | [weekly-comprehensive-analysis.yml](.github/workflows/weekly-comprehensive-analysis.yml) | 港股周度分析 | 🇭🇰 |
+| 周日 11:00 CST | [weekly-a-stock-comprehensive-analysis.yml](.github/workflows/weekly-a-stock-comprehensive-analysis.yml) | A股周度分析 | 🇨🇳 |
+| 每月 1 日 18:00 HKT | [monthly-retrain.yml](.github/workflows/monthly-retrain.yml) | 港股 5/10/20d 重训 + 提交模型 | 🇭🇰 |
+| 每交易日 20:00 HKT | [ccass-archive.yml](.github/workflows/ccass-archive.yml) | CCASS 日归档（私有数据仓） | 🇭🇰 |
 
-> 每日/周度综合分析工作流在生成报告后自动执行逐股经验飞轮三步（`extract` → `reconcile` → `report`）并回写 `data/experience/`、`output/experience/`。
-> 严格护栏（`monthly_guardrail.py`）需本地 `prediction_analysis.csv`，见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+> 每日/周度综合分析工作流在生成报告后自动执行逐股经验飞轮三步（`extract` → `reconcile` → `report`）并回写 [data/experience/](data/experience/)、[output/experience/](output/experience/)。
+> 严格护栏（[ml_services/monthly_guardrail.py](ml_services/monthly_guardrail.py)）需本地 `prediction_analysis.csv`，见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
 ---
 
