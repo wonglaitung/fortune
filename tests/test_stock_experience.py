@@ -86,6 +86,7 @@ def test_watchlist_prompt_carries_experience():
         data_type='watchlist', stock_data=sd, market_context='VIX 18', additional_info={})
     assert '历史判断与事后对账' in prompt
     assert '不得据此自动改变判断或仓位' in prompt
+    assert prompt.count('口径：「超额」') == 1, '口径应只在 prompt 顶部给一次'
 
 
 def test_parse_ignores_other_sections(tmp_path):

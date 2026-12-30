@@ -41,6 +41,7 @@ import pandas as pd
 import numpy as np
 import akshare as ak
 from decimal import Decimal, ROUND_HALF_UP
+from scripts.stock_experience import CALIBER_LINE
 
 # 导入技术分析工具（可选）
 try:
@@ -2723,6 +2724,9 @@ class HSIEmailSystem:
 - 自选股数量: {len(stock_data)}只
 - 分析范围: 全部{TOTAL_STOCKS_COUNT}只自选股
 
+## 历史对账口径（下方各股「历史判断与事后对账」统一适用，仅事实反馈）
+{CALIBER_LINE}
+
 ## 自选股详情
 """
             for i, stock in enumerate(stock_data, 1):
@@ -2764,7 +2768,7 @@ class HSIEmailSystem:
                 exp_text = ""
                 try:
                     from scripts.stock_experience import build_injection
-                    exp_text = build_injection(stock['stock_code']).rstrip()
+                    exp_text = build_injection(stock['stock_code'], include_caliber=False).rstrip()
                 except Exception as e:  # noqa: BLE001
                     print(f"  ⚠️ 逐股经验注入失败（跳过 {stock['stock_code']}）: {e}")
                 exp_block = f"\n{exp_text}" if exp_text else ""

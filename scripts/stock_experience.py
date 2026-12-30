@@ -332,6 +332,10 @@ def report(args):
     return 0
 
 
+CALIBER_LINE = ('- 口径：「超额」= 该股 T+5 收益 − 2800.HK（恒指）收益，反映是否跑赢大盘；'
+                '买入信号超额为正=事后判对，卖出信号超额为负=事后判对，观望不判对错。')
+
+
 def _verdict(action, ex):
     """按信号方向解释事后对账：买入正超额=判对，卖出负超额=判对；观望无方向。"""
     if ex is None:
@@ -342,10 +346,11 @@ def _verdict(action, ex):
     return '事后判对' if ok else '事后判错'
 
 
-def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
+def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_caliber=True):
     """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。
 
     上下文预算硬顶 max_chars：按行裁剪正文，标题/口径/免责声明永不丢弃。
+    include_caliber=False 时省略口径行（供批量 prompt 在顶部统一给一次）。
     """
     import numpy as np
     ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
@@ -355,8 +360,7 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
     out_map = {(r['as_of'], r['code']): r for r in _read_jsonl(OUTCOMES)}
     ledger.sort(key=lambda r: r['as_of'])
     header = f'【{code} {ledger[-1]["name"]} 历史判断与事后对账（仅事实反馈，不作为买卖依据）】'
-    caliber = ('- 口径：「超额」= 该股 T+5 收益 − 2800.HK（恒指）收益，反映是否跑赢大盘；'
-               '买入信号超额为正=事后判对，卖出信号超额为负=事后判对，观望不判对错。')
+    caliber = CALIBER_LINE if include_caliber else ''
     lines = []
     recent = [r for r in ledger if (r['as_of'], code) in out_map][-max_recent:]
     if recent:
@@ -388,7 +392,8 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
                 lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {v.mean():+.1f}%'
                              f'，{hit_name} {hit:.0f}%')
     disclaimer = '> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。'
-    protected = header + '\n' + caliber + '\n' + disclaimer
+    prefix = [header] + ([caliber] if caliber else [])
+    protected = '\n'.join(prefix + [disclaimer])
     budget = max_chars - len(protected) - 2
     kept = []
     used = 0
@@ -400,7 +405,7 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
     omit_note = '  * …（其余历史从略，控制注入长度）'
     if len(kept) < len(lines) and used + len(omit_note) + 1 <= budget:
         kept.append(omit_note)
-    return '\n'.join([header, caliber] + kept + [disclaimer]) + '\n'
+    return '\n'.join(prefix + kept + [disclaimer]) + '\n'
 
 
 def inject(args):
