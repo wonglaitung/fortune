@@ -336,6 +336,53 @@ CALIBER_LINE = ('- 口径：「事后判对/判错」按当时信号方向与 T+
                 '买入跑赢为判对、卖出跑输为判对；「跑赢/跑输 X%」= 相对恒指幅度；观望不判对错。')
 
 
+def _basis(reason):
+    """从 LLM 理由里抽紧凑的决策依据标签（结构化短词，非自由文本转储）。"""
+    import re
+    tags = []
+    m = re.search(r'RSI\s*(?:约|~)?\s*([0-9.]+)', reason)
+    if m:
+        v = float(m.group(1))
+        if v <= 25:
+            tags.append(f'RSI {v:.0f} 深度超卖')
+        elif v >= 75:
+            tags.append(f'RSI {v:.0f} 超买')
+    m = re.search(r'出货评分\s*([0-9.]+)', reason)
+    if m and float(m.group(1)) >= 6:
+        tags.append(f'出货评分 {m.group(1)} strong')
+    m = re.search(r'建仓评分\s*([0-9.]+)', reason)
+    if m and float(m.group(1)) >= 5:
+        tags.append(f'建仓评分 {m.group(1)} strong')
+    if '空头排列' in reason or '空头趋势' in reason:
+        tags.append('空头趋势')
+    if '多头排列' in reason or '多头趋势' in reason:
+        tags.append('多头趋势')
+    m = re.search(r'PE\s*([0-9.]+)', reason)
+    if m and float(m.group(1)) >= 50:
+        tags.append(f'PE {m.group(1)} 高估')
+    return '、'.join(tags[:3]) if tags else reason[:45].replace('|', '/')
+
+
+def _observation(settled, out_map, code):
+    """从已兑现配对里找一条最稳的描述性观察（同一依据下判对/判错全一致且 n>=2）；无则空串。"""
+    from collections import defaultdict
+    groups = defaultdict(list)
+    for r in settled:
+        v = _verdict(r['action'], out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess'))
+        if v not in ('事后判对', '事后判错'):
+            continue
+        for tag in _basis(r['reason']).split('、'):
+            if tag:
+                groups[tag].append(v)
+    cands = [(len(vs), tag, vs[0]) for tag, vs in groups.items()
+             if len(vs) >= 2 and len(set(vs)) == 1]
+    if not cands:
+        return ''
+    n, tag, verdict = max(cands, key=lambda x: (x[0], x[1]))
+    return (f'  ↳ 描述性观察：含「{tag}」的 {n} 次均{verdict}'
+            f'（n={n}，窗口重叠、仅提示，非规律）')
+
+
 def _verdict(action, ex):
     """按信号方向解释事后对账：买入正超额=判对，卖出负超额=判对；观望无方向。"""
     if ex is None:
@@ -347,10 +394,9 @@ def _verdict(action, ex):
 
 
 def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_caliber=True):
-    """用最直白的方式告知大模型该股的历史判断事后结果（只陈述对错，不作预测信号）。
+    """用「当时依据 → 后来结果」的配对复盘告知大模型历史经验，附至多一条描述性观察。
 
-    每行仅「日期 + 当时操作 + 判对/判错 + 相对恒指幅度」+ 一行累计对错。
-    上下文预算硬顶 max_chars：按行裁剪正文，标题/口径/免责声明永不丢弃。
+    只陈述事实、不作预测信号；上下文预算硬顶 max_chars，标题/口径/免责声明永不丢弃。
     include_caliber=False 时省略口径行（供批量 prompt 在顶部统一给一次）。
     """
     ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
@@ -359,12 +405,13 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_cali
         return ''
     out_map = {(r['as_of'], r['code']): r for r in _read_jsonl(OUTCOMES)}
     ledger.sort(key=lambda r: r['as_of'])
-    header = f'【{code} {ledger[-1]["name"]}｜历史判断事后结果（仅事实，不作为买卖依据）】'
+    header = f'【{code} {ledger[-1]["name"]}｜历史判断复盘（仅事实，不作为买卖依据）】'
     caliber = CALIBER_LINE if include_caliber else ''
 
     settled = [r for r in ledger if (r['as_of'], code) in out_map]
     lines = []
     if settled:
+        lines.append('- 最近「依据 → 结果」：')
         for r in settled[-max_recent:]:
             ex = out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess')
             if ex is None:
@@ -372,13 +419,15 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_cali
             else:
                 rel = '跑赢' if ex >= 0 else '跑输'
                 res_s = f'{_verdict(r["action"], ex)}（T+5 {rel}恒指 {abs(ex):.1f}%）'
-            lines.append(f'  * {r["as_of"]} {r["action"]} → {res_s}')
+            lines.append(f'  * {r["as_of"]} {r["action"]}（依据：{_basis(r["reason"])}）→ {res_s}')
         from collections import Counter
         verdicts = Counter(_verdict(r['action'], out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess'))
                            for r in settled)
         lines.append(f'  * 累计已兑现 {len(settled)} 次：{verdicts["事后判对"]} 判对 / '
-                     f'{verdicts["事后判错"]} 判错 / {verdicts["观望无方向"]} 观望'
-                     f'（样本小、窗口重叠，仅供参考）')
+                     f'{verdicts["事后判错"]} 判错 / {verdicts["观望无方向"]} 观望')
+        obs = _observation(settled, out_map, code)
+        if obs:
+            lines.append(obs)
     else:
         lines.append('  * 暂无已兑现判断。')
 

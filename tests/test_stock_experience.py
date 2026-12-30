@@ -59,7 +59,13 @@ def test_build_injection_has_caveat():
     txt = build_injection(code)
     assert code in txt
     assert '不作为买卖依据' in txt
-    assert '样本小、窗口重叠' in txt
+    assert '依据：' in txt and '累计已兑现' in txt
+
+
+def test_observation_when_consistent_tag():
+    txt = build_injection('2318.HK')
+    assert '描述性观察' in txt
+    assert '非规律' in txt
 
 
 def test_injection_budget_hard_cap():
