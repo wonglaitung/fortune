@@ -2760,11 +2760,20 @@ class HSIEmailSystem:
                     except Exception as e:
                         print(f"  ⚠️ 计算 {stock_code} 筹码分布失败: {e}")
                 
+                # 逐股历史判断与事后对账的事实反馈（不压缩，失败不阻断主流程）
+                exp_text = ""
+                try:
+                    from scripts.stock_experience import build_injection
+                    exp_text = build_injection(stock['stock_code']).rstrip()
+                except Exception as e:  # noqa: BLE001
+                    print(f"  ⚠️ 逐股经验注入失败（跳过 {stock['stock_code']}）: {e}")
+                exp_block = f"\n{exp_text}" if exp_text else ""
+
                 prompt += f"""
 {i}. {stock['stock_name']} ({stock['stock_code']})
    - 当前价格: HK${stock['current_price']:.2f}
    - 技术指标: {stock['tech_info']}
-{news_summary_text}{chip_analysis_text}"""
+{news_summary_text}{chip_analysis_text}{exp_block}"""
         
         # 添加分析要求
         prompt += f"""

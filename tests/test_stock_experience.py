@@ -73,6 +73,21 @@ def test_injection_budget_hard_cap():
         assert '不作为买卖依据' in txt and '不得据此自动改变判断或仓位' in txt
 
 
+def test_watchlist_prompt_carries_experience():
+    path = os.path.join(ROOT, 'data', 'experience', 'ledger.jsonl')
+    if not os.path.exists(path):
+        return
+    import hsi_email as he
+    code = _read_jsonl(path)[0]['code']
+    name = _read_jsonl(path)[0]['name']
+    sd = [{'stock_code': code, 'stock_name': name, 'current_price': 10.0, 'tech_info': '多头'}]
+    prompt = he.HSIEmailSystem()._generate_analysis_prompt(
+        investment_style='balanced', investment_horizon='short_term',
+        data_type='watchlist', stock_data=sd, market_context='VIX 18', additional_info={})
+    assert '历史判断与事后对账' in prompt
+    assert '不得据此自动改变判断或仓位' in prompt
+
+
 def test_parse_ignores_other_sections(tmp_path):
     p = tmp_path / '2026-12-08.md'
     p.write_text(SAMPLE + '\n## 附录\n1. **9999.HK 幽灵**\n   - 推荐理由：不应被解析。\n', encoding='utf-8')
