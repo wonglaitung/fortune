@@ -332,8 +332,8 @@ def report(args):
     return 0
 
 
-CALIBER_LINE = ('- 口径：「超额」= 该股 T+5 收益 − 2800.HK（恒指）收益，反映是否跑赢大盘；'
-                '买入信号超额为正=事后判对，卖出信号超额为负=事后判对，观望不判对错。')
+CALIBER_LINE = ('- 口径：「事后判对/判错」按当时信号方向与 T+5 相对 2800.HK（恒指）的真实收益裁决：'
+                '买入跑赢为判对、卖出跑输为判对；「跑赢/跑输 X%」= 相对恒指幅度；观望不判对错。')
 
 
 def _verdict(action, ex):
@@ -368,10 +368,14 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_cali
         for r in recent:
             o = out_map[(r['as_of'], code)]['outcomes'].get('t5', {})
             ex = o.get('excess')
-            ex_s = f'{ex:+.1f}%' if ex is not None else '—'
+            if ex is None:
+                res_s = '未对账'
+            else:
+                rel = '跑赢' if ex >= 0 else '跑输'
+                res_s = f'{_verdict(r["action"], ex)}（T+5 {rel}恒指 {abs(ex):.1f}%）'
             lines.append(f'  * {r["as_of"]} [{r["market_layer"] or "?"}] {r["bucket"]}'
                          f'（{r["action"]}，ML分数{r["ml_score_20d"] if r["ml_score_20d"] is not None else "—"}）'
-                         f'→ T+5 超额 {ex_s}（{_verdict(r["action"], ex)}）；理由摘要：{r["reason"][:70]}')
+                         f'→ {res_s}；理由摘要：{r["reason"][:70]}')
     else:
         lines.append('- 暂无已兑现的 T+5 对账结果。')
     groups = {}
@@ -388,9 +392,10 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200, include_cali
             if len(v):
                 hit = (v > 0).mean() * 100 if action == '买入' else (
                     (v < 0).mean() * 100 if action == '卖出' else (v > 0).mean() * 100)
-                hit_name = '判对占比' if action in ('买入', '卖出') else '超额>0占比'
-                lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {v.mean():+.1f}%'
-                             f'，{hit_name} {hit:.0f}%')
+                hit_name = '判对占比' if action in ('买入', '卖出') else '跑赢占比'
+                avg_rel = '跑赢' if v.mean() >= 0 else '跑输'
+                lines.append(f'  * {action} / {layer}：n={len(v)}，{hit_name} {hit:.0f}%'
+                             f'，T+5 平均{avg_rel}恒指 {abs(v.mean()):.1f}%')
     disclaimer = '> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。'
     prefix = [header] + ([caliber] if caliber else [])
     protected = '\n'.join(prefix + [disclaimer])

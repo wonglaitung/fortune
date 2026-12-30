@@ -170,7 +170,7 @@ python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 
 **关键口径**
 - 决策账 [data/experience/ledger.jsonl](data/experience/ledger.jsonl)：主键 `(as_of, code)`，含 `bucket`/`action`/`reason`/`ml_score_20d`/`market_layer`/`up_ratio`/`entry_price`(qfq)/`gate`；未过 gate 进 [data/experience/rejected.jsonl](data/experience/rejected.jsonl) 审计隔离。
-- 对账 [data/experience/outcomes.jsonl](data/experience/outcomes.jsonl)：T+5/20/60 用腾讯 qfq 含息价，减 **2800.HK 含息代理恒指**；「超额 = 个股 − 基准」，买入正超额=事后判对、卖出负超额=事后判对。
+- 对账 [data/experience/outcomes.jsonl](data/experience/outcomes.jsonl)：T+5/20/60 用腾讯 qfq 含息价，减 **2800.HK 含息代理恒指**；注入文本直接给出「事后判对 / 判错」（买入跑赢为对、卖出跑输为对）与「跑赢 / 跑输恒指 X%」，无需按超额符号换算。
 - 反注入：`build_injection()` 按 `code` 取最近已兑现判断 + 按 `(action, market_layer)` 聚合统计，注入 [hsi_email.py](hsi_email.py) 选股清单 prompt（口径行只给一次，上下文预算硬顶 `max_chars=1200`）；不进个股卡、不改主判断逻辑。
 - 产物：[output/experience/stocks/](output/experience/stocks/)（30 只每股档案）+ [output/experience/DASHBOARD.md](output/experience/DASHBOARD.md)；每日/周度综合分析工作流自动跑 `extract → reconcile → report` 并提交 GitHub。
 
