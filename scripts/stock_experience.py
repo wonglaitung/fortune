@@ -332,10 +332,20 @@ def report(args):
     return 0
 
 
+def _verdict(action, ex):
+    """按信号方向解释事后对账：买入正超额=判对，卖出负超额=判对；观望无方向。"""
+    if ex is None:
+        return '未对账'
+    if action == '观望':
+        return '观望无方向'
+    ok = (ex > 0) if action == '买入' else (ex < 0)
+    return '事后判对' if ok else '事后判错'
+
+
 def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
     """为指定股票生成紧凑经验摘要（事实反馈 + 描述性统计，不作预测信号）。
 
-    上下文预算硬顶 max_chars：按行裁剪正文，标题与免责声明永不丢弃。
+    上下文预算硬顶 max_chars：按行裁剪正文，标题/口径/免责声明永不丢弃。
     """
     import numpy as np
     ledger = [r for r in _read_jsonl(LEDGER) if r['code'] == code
@@ -344,7 +354,10 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
         return ''
     out_map = {(r['as_of'], r['code']): r for r in _read_jsonl(OUTCOMES)}
     ledger.sort(key=lambda r: r['as_of'])
-    lines = [f'【{code} {ledger[-1]["name"]} 历史判断与事后对账（仅事实反馈，不作为买卖依据）】']
+    header = f'【{code} {ledger[-1]["name"]} 历史判断与事后对账（仅事实反馈，不作为买卖依据）】'
+    caliber = ('- 口径：「超额」= 该股 T+5 收益 − 2800.HK（恒指）收益，反映是否跑赢大盘；'
+               '买入信号超额为正=事后判对，卖出信号超额为负=事后判对，观望不判对错。')
+    lines = []
     recent = [r for r in ledger if (r['as_of'], code) in out_map][-max_recent:]
     if recent:
         lines.append('- 最近已兑现判断：')
@@ -354,7 +367,7 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
             ex_s = f'{ex:+.1f}%' if ex is not None else '—'
             lines.append(f'  * {r["as_of"]} [{r["market_layer"] or "?"}] {r["bucket"]}'
                          f'（{r["action"]}，ML分数{r["ml_score_20d"] if r["ml_score_20d"] is not None else "—"}）'
-                         f'→ T+5 相对恒指 {ex_s}；理由摘要：{r["reason"][:70]}')
+                         f'→ T+5 超额 {ex_s}（{_verdict(r["action"], ex)}）；理由摘要：{r["reason"][:70]}')
     else:
         lines.append('- 暂无已兑现的 T+5 对账结果。')
     groups = {}
@@ -364,25 +377,30 @@ def build_injection(code, as_of=None, max_recent=3, max_chars=1200):
     if len(ledger) >= 3:
         lines.append('- 同类历史统计（描述性，样本小、窗口重叠、未做 Fold 聚类）：')
         for (action, layer), rs in sorted(groups.items(), key=lambda kv: -len(kv[1]))[:4]:
-            v = [out_map[(r['as_of'], code)]['outcomes']['t5']['excess'] for r in rs
-                 if (r['as_of'], code) in out_map and
-                 out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess') is not None]
-            if v:
-                lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {np.mean(v):+.1f}%'
-                             f'，超额>0 占比 {(np.array(v)>0).mean()*100:.0f}%')
+            v = np.array([out_map[(r['as_of'], code)]['outcomes']['t5']['excess'] for r in rs
+                          if (r['as_of'], code) in out_map and
+                          out_map[(r['as_of'], code)]['outcomes'].get('t5', {}).get('excess') is not None],
+                         dtype=float)
+            if len(v):
+                hit = (v > 0).mean() * 100 if action == '买入' else (
+                    (v < 0).mean() * 100 if action == '卖出' else (v > 0).mean() * 100)
+                hit_name = '判对占比' if action in ('买入', '卖出') else '超额>0占比'
+                lines.append(f'  * {action} / {layer}：n={len(v)}，T+5 平均超额 {v.mean():+.1f}%'
+                             f'，{hit_name} {hit:.0f}%')
     disclaimer = '> 以上为历史对账事实，不代表未来方向；不得据此自动改变判断或仓位。'
-    header, body = lines[0], lines[1:]
-    budget = max_chars - len(header) - len(disclaimer) - 2
+    protected = header + '\n' + caliber + '\n' + disclaimer
+    budget = max_chars - len(protected) - 2
     kept = []
     used = 0
-    for ln in body:
+    for ln in lines:
         if used + len(ln) + 1 > budget:
             break
         kept.append(ln)
         used += len(ln) + 1
-    if used < budget and len(kept) < len(body):
-        kept.append('  * …（其余历史从略，控制注入长度）')
-    return '\n'.join([header] + kept + [disclaimer]) + '\n'
+    omit_note = '  * …（其余历史从略，控制注入长度）'
+    if len(kept) < len(lines) and used + len(omit_note) + 1 <= budget:
+        kept.append(omit_note)
+    return '\n'.join([header, caliber] + kept + [disclaimer]) + '\n'
 
 
 def inject(args):
