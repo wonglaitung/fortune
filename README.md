@@ -174,6 +174,21 @@ python3 scripts/stock_fundamentals.py --codes 0939.HK,1398.HK --bank --ccy CNY
 - 反注入：`build_injection()` 按 `code` 给大模型列「日期 + 当时操作（依据：RSI/评分/趋势/估值等结构化短标签）→ 事后判对/判错（T+5 跑赢/跑输恒指 X%）」+ 累计对错 + 至多一条描述性观察（同一依据下结果全一致且 n≥2 才给，标「窗口重叠、仅提示、非规律」），注入 [hsi_email.py](hsi_email.py) 选股清单 prompt（口径行只给一次，上下文预算硬顶 `max_chars=1200`）；不进个股卡、不改主判断逻辑。
 - 产物：[output/experience/stocks/](output/experience/stocks/)（30 只每股档案）+ [output/experience/DASHBOARD.md](output/experience/DASHBOARD.md)；每日/周度综合分析工作流自动跑 `extract → reconcile → report` 并提交 GitHub。
 
+**「方向」从哪来**（决策账的 `bucket`/`action` 解析自「综合买卖建议」节，主体是两级 LLM，ML 只作交叉参考）：
+```
+① hsi_email.py _generate_analysis_prompt(data_type='watchlist')
+   30只当前价/技术指标/新闻/筹码/市场环境/技术信号/崩盘风险/近48h模拟交易
+   + 历史经验复盘(build_injection) ──LLM×2(稳健型短期+中期)──> llm_recommendations_*.txt
+                                                                      │
+② comprehensive_analysis.py 主 prompt                                ▼
+   【1】中期建议(①中期段) + 【2】ML 20d 排序分数(池内分位,非概率) + 【3】短期建议(①短期段)
+   + 决策规则：主判据=短中期一致性+技术面/基本面/风险收益；ML 分数只交叉参考、不单独否决
+        ──LLM──> 综合买卖建议(强烈买入/买入/持有观望/卖出)
+                     │
+                     └─ stock_experience.py parse_report ──> ledger.jsonl 的 bucket/action
+```
+经验复盘在 ① 级注入、间接影响短/中期建议再传到主综合建议；**代码不直接改 `action`**，只做解析、对账与口径裁决。
+
 **适用边界**：**只描述「当时为什么判 + 后来对不对」，不晋升、不改阈值或仓位**；样本小、窗口重叠、未做 Fold 聚类，不构成买卖建议。与 ①②③④⑤ 共用数据口径，是工程/可复核能力，不是已验证的 alpha 层（见 §11）。
 
 **入口**
