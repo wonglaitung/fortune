@@ -30,13 +30,33 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 URL = 'https://www3.hkexnews.hk/sdw/search/searchsdw.aspx?lang=en'
 ROOT = 'data/ccass'
+RETRY = 3
+
+
+def _with_retry(fn, label):
+    """瞬态网络错误（超时/连接/5xx）指数退避重试，防单次抖动打挂整步。"""
+    last = None
+    for i in range(RETRY):
+        try:
+            return fn()
+        except (requests.exceptions.RequestException,) as e:
+            last = e
+            if i < RETRY - 1:
+                wait = 2 ** i * 2
+                print(f'  ⚠️ {label} 第 {i + 1} 次失败 {type(e).__name__}，{wait}s 后重试', flush=True)
+                time.sleep(wait)
+    raise last
 
 
 def _session():
     s = requests.Session()
     s.headers.update({'User-Agent': 'Mozilla/5.0 (compatible; personal research)'})
-    r = s.get(URL, timeout=30)
-    r.raise_for_status()
+    def _get():
+        r = s.get(URL, timeout=30)
+        r.raise_for_status()
+        return r
+
+    r = _with_retry(_get, 'HKEX session GET')
     soup = BeautifulSoup(r.text, 'html.parser')
 
     def hidden(name):
@@ -91,8 +111,12 @@ def fetch_one(session, date_str, code):
     data = dict(session._form)
     data['txtShareholdingDate'] = date_str
     data['txtStockCode'] = code
-    r = session.post(URL, data=data, timeout=60)
-    r.raise_for_status()
+    def _post():
+        r = session.post(URL, data=data, timeout=60)
+        r.raise_for_status()
+        return r
+
+    r = _with_retry(_post, f'CCASS {date_str} {code}')
     return parse_rows(r.text)
 
 
