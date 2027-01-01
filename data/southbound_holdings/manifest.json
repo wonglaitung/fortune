@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T03:20:01+08:00",
-  "rows": 117638,
-  "stocks": 262,
-  "date_min": "2024-12-31",
+  "updated_at": "2027-01-02T03:20:10+08:00",
+  "rows": 116976,
+  "stocks": 261,
+  "date_min": "2025-01-02",
   "date_max": "2026-12-31",
   "failed": [
     {
@@ -43,6 +43,14 @@
     },
     {
       "code": "1995.HK",
+      "error": "empty"
+    },
+    {
+      "code": "3908.HK",
+      "error": "ChunkedEncodingError: Response ended prematurely"
+    },
+    {
+      "code": "3908.HK",
       "error": "empty"
     },
     {
