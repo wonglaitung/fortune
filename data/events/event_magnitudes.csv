@@ -21,5 +21,6 @@ code,event_type,announce_ts,pre_close,issue_price,discount_pct,new_shares,diluti
 6682,LOCKUP,2024-09-27 17:30:00,,,,,,,,,,,,,,low,0
 9660,CB_ISSUANCE,2026-07-22 19:39:00,,,,,,,,3.99,,,,,,low,0
 9660,LOCKUP,2026-07-22 18:26:00,,,,,,,,,,,,,,low,0
+9660,LOCKUP,2026-12-27 18:13:00,,,,,,,,,,,,,90.0,high,0
 9988,PLACEMENT_COMPANY,2026-08-23 18:06:00,,,,,,,,,,,,,,low,0
 9988,PLACEMENT_COMPANY,2026-08-24 06:04:00,,112.7,0.036000000000000004,3.0,,80000000000.0,,,,,,,,low,1
